@@ -1,6 +1,6 @@
 # Zonas VAM
 
-App web que da los ritmos de carrera por zona de entrenamiento a partir de la VAM (km/h) del test de Montreal. Pensada sobre todo para el móvil.
+App web que calcula la VAM a partir del test de Montreal y, con ella, los ritmos de carrera por zona de entrenamiento. Pensada sobre todo para el móvil.
 
 El historial de tests se guarda solo en el navegador de cada corredor (`localStorage`). No hay servidor ni base de datos.
 
@@ -9,6 +9,11 @@ El historial de tests se guarda solo en el navegador de cada corredor (`localSto
 - `fonts/`: tipografías Bricolage Grotesque, Public Sans e IBM Plex Mono (licencia OFL)
 - `icons/`, `manifest.webmanifest`: icono y datos para añadirla a la pantalla de inicio
 - `_headers`: cabeceras de Cloudflare Pages
+
+## Cálculo de la VAM
+Datos: tiempo del test (min:s), velocidad de inicio (7 km/h), subida por escalón (1 km/h) y duración del escalón (2 min).
+
+VAM = velocidad del último escalón completado + la parte de la subida que corresponde a cada 30 s completos del escalón sin terminar (0,25 km/h por cada 30 s con los valores por defecto). Ejemplo: 24:30 → 18,25 km/h.
 
 ## Escala de zonas
 Los límites son % de VT2. Por defecto, VT2 está en el 87 % de la VAM y cada corredor puede ajustarlo entre el 75 y el 95 %.
