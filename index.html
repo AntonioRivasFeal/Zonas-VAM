@@ -53,6 +53,7 @@ header form{display:grid;grid-template-columns:minmax(0,240px) minmax(0,240px) a
 </header>
 
 <style>
+.zc{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:600;line-height:1.3}.sup .zc{margin-bottom:4px}
 .vam{font:700 24px/1.15 var(--display);letter-spacing:-.01em}
 .z{display:grid;grid-template-columns:minmax(0,1.25fr) 160px 122px minmax(0,1.6fr);gap:4px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
 .z b{display:block;font-weight:600}.z .r{font:500 23px/1 var(--mono);letter-spacing:-.03em;word-spacing:-.3em;white-space:nowrap}
@@ -74,10 +75,10 @@ header form{display:grid;grid-template-columns:minmax(0,240px) minmax(0,240px) a
     <div class="paso"><button id="vtmenos" aria-label="Bajar VT2 un 1 %">−</button><output id="vtval" aria-live="polite">87 %</output><button id="vtmas" aria-label="Subir VT2 un 1 %">+</button></div></div>
   <p class="soft arr">Por encima de la VAM se trabaja por duración, sin ritmo de referencia:</p>
   <div class="sup">
-    <div><b>Potencia Fosfágena</b><span class="soft">menos de 10 s</span></div>
-    <div><b>Capacidad Fosfágena</b><span class="soft">unos 15–45 s</span></div>
-    <div><b>Potencia Glucolítica</b><span class="soft">unos 30 s–2 min</span></div>
-    <div><b>Capacidad Glucolítica</b><span class="soft">unos 2–3 min</span></div>
+    <div><b><span class="zc" style="background:#4c1d95;color:#fff">Potencia Fosfágena</span></b><span class="soft">menos de 10 s</span></div>
+    <div><b><span class="zc" style="background:#6b21a8;color:#fff">Capacidad Fosfágena</span></b><span class="soft">unos 15–45 s</span></div>
+    <div><b><span class="zc" style="background:#86198f;color:#fff">Potencia Glucolítica</span></b><span class="soft">unos 30 s–2 min</span></div>
+    <div><b><span class="zc" style="background:#a8235a;color:#fff">Capacidad Glucolítica</span></b><span class="soft">unos 2–3 min</span></div>
   </div>
   <div id="lista"></div>
   <div class="top pie" style="margin:14px 0 0"><p class="soft">Ritmos en min/km, del más lento al más rápido.<span class="movil">VT2 va en % de la VAM: si no conoces el tuyo, déjalo en el 87 %.</span><span class="pc"> La línea naranja es la VAM; la otra, VT2.</span></p><button id="copiar">Copiar ritmos</button></div>
@@ -132,7 +133,7 @@ header #vam{font:500 20px/1 var(--mono);padding:6px 8px}header #fecha{font-size:
 #zonas{display:flex;flex-direction:column;padding-block:9px 14px}#zonas>.top:first-of-type{display:block;margin-bottom:8px}#zonas h2{display:none}
 .vam{font-size:21px}.dos p{display:none}#vtm{font-size:13px;color:var(--soft);white-space:nowrap}
 .vt{flex-wrap:wrap;padding:6px 6px 6px 12px;margin-bottom:2px;gap:4px 8px}.vt>span{flex:1 1 90px!important}.vt>span .soft{display:none}.paso output{width:58px;font-size:20px}.paso{gap:2px}#vtdef{display:none!important}
-.z{grid-template-columns:minmax(0,1fr) auto;padding:5px 0;column-gap:8px;row-gap:0}.z b{font-size:15px}.z .soft{font-size:13px}.z:first-child{border-top:0}.z b{line-height:1.3}.z .soft{line-height:1.3}.z .r{font-size:21px;grid-row:1/3;grid-column:2}.z .k{grid-column:1;order:0;text-align:left}.z .track{display:none}
+.z{grid-template-columns:minmax(0,1fr) auto;padding:5px 0;column-gap:8px;row-gap:0}.z b{font-size:14px}.z .zc{padding:1px 7px}.z .k{padding-top:2px}.sup div{padding:9px 8px}.sup .zc{font-size:13px;padding:2px 5px;letter-spacing:-.025em}.z .soft{font-size:13px}.z:first-child{border-top:0}.z b{line-height:1.3}.z .soft{line-height:1.3}.z .r{font-size:21px;grid-row:1/3;grid-column:2}.z .k{grid-column:1;order:0;text-align:left}.z .track{display:none}
 #zonas .pie{order:1;display:block;margin:8px 0 20px!important}.pie button{width:100%;margin-top:8px}#zonas .arr{order:2}#zonas .sup{order:3;margin-bottom:0}
 #pasos td{font-size:18px}#pasos th:first-child{font-size:15px}#pasos td,#pasos thead th:not(:first-child){display:none}
 #pasos[data-c="0"] :is(td,th):nth-child(2),#pasos[data-c="1"] :is(td,th):nth-child(3),#pasos[data-c="2"] :is(td,th):nth-child(4),#pasos[data-c="3"] :is(td,th):nth-child(5){display:table-cell!important}
@@ -148,14 +149,15 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 // Escala de zonas. a y b son % de VT2; VTD es el % de la VAM donde está VT2 por defecto (si cambia, cambiar también los textos «87 %»).
 const VTD=87,VMIN=75,VMAX=95,CLAVE='ritmos-vam-tests',CLAVE2='ritmos-vam-vt2';let VT2=VTD;
 const BASE=[
-  {n:'Potencia Oxidativa',c:'Pot. Ox.',a:100,b:null,t:'de VT2 a VO2max'},
-  {n:'MAXLASS',c:'MAXLASS',a:94,b:100},
-  {n:'Sweet Spot',c:'Sweet Spot',a:88,b:94},
-  {n:'Capacidad Oxidativa Funcional',c:'Cap. Ox. Fun.',a:75,b:88},
-  {n:'Capacidad Oxidativa Estructural',c:'Cap. Ox. Est.',a:55,b:75},
-  {n:'Recuperación Activa',c:'Rec. Act.',a:null,b:55}
+  {n:'Potencia Oxidativa',c:'Pot. Ox.',k:'#c93f24',a:100,b:null,t:'de VT2 a VO2max'},
+  {n:'MAXLASS',c:'MAXLASS',k:'#e09a55',osc:1,a:94,b:100},
+  {n:'Sweet Spot',c:'Sweet Spot',k:'#2563eb',a:88,b:94},
+  {n:'Capacidad Oxidativa Funcional',c:'Cap. Ox. Fun.',k:'#7dd3fc',osc:1,a:75,b:88},
+  {n:'Capacidad Oxidativa Estructural',c:'Cap. Ox. Est.',k:'#0f766e',a:55,b:75},
+  {n:'Recuperación Activa',c:'Rec. Act.',k:'#64748b',a:null,b:55}
 ];
 const escala=()=>BASE.map(z=>({...z,t:z.t||(z.a===null?`menos del ${z.b} % VT2`:`${z.a}–${z.b} % VT2`),a:z.a===null?null:z.a*VT2/100,b:z.b===null?100:z.b*VT2/100}));
+const ficha=(z,t)=>`<span class="zc" style="background:${z.k};color:${z.osc?'#17262a':'#fff'}">${esc(t)}</span>`;
 const num=s=>/^\s*\d+([.,]\d+)?\s*$/.test(s)?parseFloat(String(s).replace(',','.')):NaN;
 const f=(x,d=1)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
 const p=x=>x.toLocaleString('es-ES',{maximumFractionDigits:1}),v2=x=>x.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:2});
@@ -179,10 +181,10 @@ function actual(){const v=num($('vam').value);if(okV(v))return{v,o:edit?'Editand
 function pinta(){const {v,o}=actual();$('origen').textContent=o;$('vamv').textContent='VAM '+v2(v)+' km/h, '+mmss(3600/v)+' /km';
   $('base').textContent='Con VAM '+v2(v)+' km/h y VT2 al '+VT2+' %';$('vtm').textContent=f(v*VT2/100)+' km/h, '+mmss(secs(v,VT2,1000))+' /km';$('vt2').textContent='VT2 al '+VT2+' %: '+f(v*VT2/100)+' km/h, '+mmss(secs(v,VT2,1000))+' /km';
   const lo=35,hi=105,x=q=>(q-lo)/(hi-lo)*100;
-  $('lista').innerHTML=zonas.map((z,i)=>{const c=`color-mix(in srgb,var(--teal) ${100-13*i}%,var(--card))`,r=z.a===null,l=x(r?lo:z.a);
-    return `<div class="z"><div><b><span class="pc">${esc(z.n)}</span><span class="movil">${esc(z.n.replace('Capacidad','Cap.'))}</span></b><span class="soft pc">${r?'menos del '+p(z.b):p(z.a)+'–'+p(z.b)} % VAM, ${esc(z.t)}</span></div><div class="r">${r?'&gt; '+mmss(secs(v,z.b,1000)):mmss(secs(v,z.a,1000))+' – '+mmss(secs(v,z.b,1000))}</div><div class="k soft"><span class="movil">${r?"&lt; "+p(Math.round(z.b)):p(Math.round(z.a))+"–"+p(Math.round(z.b))} %</span>${r?'&lt; '+f(v*z.b/100):f(v*z.a/100)+'–'+f(v*z.b/100)} km/h</div><div class="track" aria-hidden="true"><i style="left:${l}%;width:${x(z.b)-l}%;background:${c}"></i><u class="v" style="left:${x(VT2)}%"></u><u style="left:${x(100)}%"></u></div></div>`}).join('');
+  $('lista').innerHTML=zonas.map((z,i)=>{const c=z.k,r=z.a===null,l=x(r?lo:z.a);
+    return `<div class="z"><div><b><span class="pc">${ficha(z,z.n)}</span><span class="movil">${ficha(z,z.n.replace('Capacidad','Cap.'))}</span></b><span class="soft pc">${r?'menos del '+p(z.b):p(z.a)+'–'+p(z.b)} % VAM, ${esc(z.t)}</span></div><div class="r">${r?'&gt; '+mmss(secs(v,z.b,1000)):mmss(secs(v,z.a,1000))+' – '+mmss(secs(v,z.b,1000))}</div><div class="k soft"><span class="movil">${r?"&lt; "+p(Math.round(z.b)):p(Math.round(z.a))+"–"+p(Math.round(z.b))} %</span>${r?'&lt; '+f(v*z.b/100):f(v*z.a/100)+'–'+f(v*z.b/100)} km/h</div><div class="track" aria-hidden="true"><i style="left:${l}%;width:${x(z.b)-l}%;background:${c}"></i><u class="v" style="left:${x(VT2)}%"></u><u style="left:${x(100)}%"></u></div></div>`}).join('');
   const D=[200,400,800,1000];
-  $('pasos').innerHTML='<thead><tr><th>Zona</th>'+D.map(d=>`<th>${d} m</th>`).join('')+'</tr></thead><tbody>'+zonas.filter(z=>z.a!==null).map(z=>`<tr><th scope="row">${esc(z.c)}</th>`+D.map(d=>`<td>${mmss(secs(v,z.a,d))}–${mmss(secs(v,z.b,d))}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  $('pasos').innerHTML='<thead><tr><th>Zona</th>'+D.map(d=>`<th>${d} m</th>`).join('')+'</tr></thead><tbody>'+zonas.filter(z=>z.a!==null).map(z=>`<tr><th scope="row">${ficha(z,z.c)}</th>`+D.map(d=>`<td>${mmss(secs(v,z.a,d))}–${mmss(secs(v,z.b,d))}</td>`).join('')+'</tr>').join('')+'</tbody>';
   const q=num($('pct').value),d=num($('dist').value);
   if(q>=30&&q<=200&&d>0&&d<=100000){$('tiempo').textContent=mmss(secs(v,q,d));$('detalle').textContent=`para ${p(d)} m, a ${mmss(secs(v,q,1000))} /km (${f(v*q/100)} km/h)`}
   else{$('tiempo').textContent='–';$('detalle').textContent='Escribe un % entre 30 y 200 y una distancia en metros.'}}
