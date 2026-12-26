@@ -6,7 +6,7 @@ El historial de tests se guarda solo en el navegador de cada corredor (`localSto
 
 ## Estructura
 - `index.html`: la app completa (interfaz y lógica)
-- `fonts/`: tipografías Barlow y Barlow Condensed (licencia OFL)
+- `fonts/`: tipografías Bricolage Grotesque, Public Sans e IBM Plex Mono (licencia OFL)
 - `icons/`, `manifest.webmanifest`: icono y datos para añadirla a la pantalla de inicio
 - `_headers`: cabeceras de Cloudflare Pages
 
