@@ -1,0 +1,36 @@
+# Zonas VAM
+
+App web que da los ritmos de carrera por zona de entrenamiento a partir de la VAM (km/h) del test de Montreal. Pensada sobre todo para el móvil.
+
+El historial de tests se guarda solo en el navegador de cada corredor (`localStorage`). No hay servidor ni base de datos.
+
+## Estructura
+- `index.html`: la app completa (interfaz y lógica)
+- `fonts/`: tipografías Barlow y Barlow Condensed (licencia OFL)
+- `icons/`, `manifest.webmanifest`: icono y datos para añadirla a la pantalla de inicio
+- `_headers`: cabeceras de Cloudflare Pages
+
+## Escala de zonas
+Los límites son % de VT2. Por defecto, VT2 está en el 87 % de la VAM y cada corredor puede ajustarlo entre el 75 y el 95 %.
+
+| Zona | % VT2 |
+|---|---|
+| Potencia Oxidativa | de VT2 a la VAM |
+| MAXLASS | 94–100 |
+| Sweet Spot | 88–94 |
+| Capacidad Oxidativa Funcional | 75–88 |
+| Capacidad Oxidativa Estructural | 55–75 |
+| Recuperación Activa | menos de 55 |
+
+Para cambiarla, editar `BASE` y `VTD` al principio del script de `index.html`. Si cambia `VTD`, cambiar también los textos «87 %».
+
+## Despliegue en Cloudflare Pages
+Conectar este repositorio en Workers & Pages → Create → Pages → Connect to Git.
+- Framework preset: None
+- Build command: (vacío)
+- Build output directory: `/`
+
+Cada push a `main` se publica automáticamente.
+
+## Probar en local
+`npx serve .` y abrir http://localhost:3000
