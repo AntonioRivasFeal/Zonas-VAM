@@ -11,7 +11,7 @@ El historial de tests se guarda solo en el navegador de cada corredor (`localSto
 - `_headers`: cabeceras de Cloudflare Pages
 
 ## Cálculo de la VAM
-Datos: tiempo del test (min:s), velocidad de inicio (7 km/h), subida por escalón (1 km/h) y duración del escalón (2 min).
+Datos: tiempo del test (min:s), velocidad de inicio (7 km/h), subida por escalón (1 km/h) y duración del escalón (2 min). La FC máxima es opcional y solo se guarda con el test.
 
 VAM = velocidad del último escalón completado + la parte de la subida que corresponde a cada 30 s completos del escalón sin terminar (0,25 km/h por cada 30 s con los valores por defecto). Ejemplo: 24:30 → 18,25 km/h.
 
@@ -28,6 +28,9 @@ Los límites son % de VT2. Por defecto, VT2 está en el 87 % de la VAM y cada co
 | Recuperación Activa | menos de 55 |
 
 Para cambiarla, editar `BASE` y `VTD` al principio del script de `index.html`. Si cambia `VTD`, cambiar también los textos «87 %».
+
+## Carreras de referencia
+La línea vertical sitúa 5K, 10K, 21K y HYROX en la zona aproximada en la que se corren. Las posiciones son fijas y están en `CARRERAS`, en `index.html`.
 
 ## Despliegue en Cloudflare Pages
 Conectar este repositorio en Workers & Pages → Create → Pages → Connect to Git.
