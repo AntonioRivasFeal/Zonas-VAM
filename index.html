@@ -131,7 +131,7 @@ textarea{width:100%;min-height:120px;padding:10px 11px;border:1px solid var(--li
 .hold::before{content:"";position:absolute;inset:0;background:var(--relleno,#ffffff59);transform:scaleX(0);transform-origin:left;transition:transform .15s}.hold.pulsando::before{transform:scaleX(1);transition:transform var(--ms) linear}.hold span{position:relative;display:block}.hold small{position:relative;display:block;font-size:13px;font-weight:400}
 #ciempezar{flex:1 1 220px;min-height:60px;font-size:18px}
 body.testeando{overflow:hidden}
-#ct{position:fixed;inset:0;z-index:20;background:#17262a;color:#fff;overflow:auto;overscroll-behavior:none;padding:14px 16px}
+#ct{position:fixed;inset:0;z-index:20;background:#17262a;color:#fff;overflow:auto;overscroll-behavior:none;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 #ct button{border-color:#5b7277;background:#223439;color:#fff}#ct button.main{background:#5fb7c2;border-color:#5fb7c2;color:#0f1719}
 #ctvivo{min-height:100%;max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .ctop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:#b9c9cc}#cttot{font:500 clamp(38px,11vmin,72px)/1 var(--mono);color:#fff;letter-spacing:-.04em}
