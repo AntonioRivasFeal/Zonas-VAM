@@ -15,6 +15,13 @@ Datos: tiempo del test (min:s), velocidad de inicio (7 km/h), subida por escaló
 
 VAM = velocidad del último escalón completado + la parte de la subida que corresponde a cada 30 s completos del escalón sin terminar (0,25 km/h por cada 30 s con los valores por defecto). Ejemplo: 24:30 → 18,25 km/h.
 
+Con escalones de menos de 0,5 min (cinta) no se usa la regla de los 30 s: VAM = última velocidad completada + subida × (segundos aguantados / duración del escalón), con un decimal.
+
+## Test en cinta
+Cronómetro en directo: inicio configurable (7 km/h por defecto), +0,2 km/h cada 24 s y cinta al 1 %. Pitido corto 3 s antes de cada cambio y largo en el cambio. Ejemplo: 16:40 con inicio a 7 km/h → 15,1 km/h (a 8 km/h → 16,1).
+
+El tiempo se calcula con la hora de inicio guardada en `localStorage`, así que aguanta bloqueos y recargas. En el historial, los tests con escalón de menos de 0,5 min salen como «Cinta» y el resto como «Montreal».
+
 ## Escala de zonas
 Los límites son % de VT2. Por defecto, VT2 está en el 87 % de la VAM y cada corredor puede ajustarlo entre el 75 y el 95 %.
 
